@@ -64,6 +64,10 @@ const record = (name, ok, detail = '') => {
 {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
+  // Look for the form's messages in <main> only. In a dev build the
+  // a11y-devtools overlay logs each route change with the text of the element
+  // that got focus ("focus on div.saved … Saved ✓"), which would be counted too.
+  const main = page.locator('#main-content');
   try {
     await page.goto(BASE + '/articles/new', { waitUntil: 'networkidle', timeout: 20000 });
     const trail = page.getByRole('navigation', { name: 'Breadcrumb' });
@@ -79,7 +83,7 @@ const record = (name, ok, detail = '') => {
     await tagInput.press('Enter');
     await page.waitForTimeout(150);
     const chips = await page.locator('ngbr-input-chip').count();
-    const submitted = await page.getByText('Saved ✓').count();
+    const submitted = await main.getByText('Saved ✓').count();
     record('article: Enter in "Add a tag" adds a chip and does not submit', chips === 1 && submitted === 0, `${chips} chip(s)`);
     for (const theme of THEMES) {
       await page.evaluate(setTheme, theme);
@@ -108,7 +112,7 @@ const record = (name, ok, detail = '') => {
     await page.getByRole('link', { name: 'New', exact: true }).click();
     await page.waitForTimeout(300);
     const title = await page.locator('input#title').inputValue();
-    const note = await page.getByText('Your unsaved draft was restored.').count();
+    const note = await main.getByText('Your unsaved draft was restored.').count();
     record('article: the draft is restored on return', title === 'Draft about tags' && note === 1, title);
 
     // Discard draft goes back to the saved (empty) article.
@@ -128,7 +132,7 @@ const record = (name, ok, detail = '') => {
     await page.getByRole('button', { name: 'Save article' }).click();
     await page.waitForURL(/\/articles\/a\d+\/edit$/, { timeout: 5000 }).catch(() => {});
     const url = page.url();
-    const savedNote = await page.getByText('Saved ✓').count();
+    const savedNote = await main.getByText('Saved ✓').count();
     await page.waitForTimeout(150);
     const onConfirmation = await page.evaluate(() => document.activeElement?.textContent?.includes('Saved') ?? false);
     record('article: saving a new article moves to its edit URL and focuses the confirmation', /\/articles\/a\d+\/edit$/.test(url) && savedNote === 1 && onConfirmation, url.replace(BASE, ''));
@@ -146,7 +150,7 @@ const record = (name, ok, detail = '') => {
     await page.locator('a.edit').first().click();
     await page.locator('input#title').waitFor();
     await page.waitForTimeout(300);
-    const stale = await page.getByText('Your unsaved draft was restored.').count();
+    const stale = await main.getByText('Your unsaved draft was restored.').count();
     record('article: a quick save leaves no draft behind', stale === 0);
 
     // A save that fails validation keeps the edits as a draft, even when the
@@ -157,7 +161,7 @@ const record = (name, ok, detail = '') => {
     await page.locator('a.edit').first().click();
     await page.locator('input#title').waitFor();
     await page.waitForTimeout(300);
-    const kept = await page.getByText('Your unsaved draft was restored.').count();
+    const kept = await main.getByText('Your unsaved draft was restored.').count();
     record('article: a save that fails validation keeps the draft', kept === 1);
   } catch (e) {
     record('article: interaction checks ran', false, String(e.message).split('\n')[0]);
