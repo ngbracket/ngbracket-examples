@@ -332,7 +332,13 @@ export class ArticleForm {
       // focus is gone: focus the confirmation itself, which is read from focus.
       this.savedFocused.set(true);
       this.saved.set(true);
-      afterNextRender(() => this.savedEl().nativeElement.focus());
+      afterNextRender(() => {
+        this.savedEl().nativeElement.focus();
+        // The router keeps navigation state in history, so Back, Forward or a
+        // reload to this entry would show "Saved" again. Drop the flag now.
+        const { saved: _saved, ...state } = (history.state ?? {}) as Record<string, unknown>;
+        history.replaceState(state, '');
+      });
     }
     this.loaded = { ...this.model(), format: this.bodyTab() };
     this.lastCommitted = JSON.stringify(this.loaded);

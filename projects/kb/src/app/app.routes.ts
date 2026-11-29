@@ -5,7 +5,8 @@ import { KbStore } from './data/kb-store';
 
 const editTitle: ResolveFn<string> = (route) => {
   const article = inject(KbStore).byId(route.paramMap.get('id') ?? '');
-  return article ? `Edit: ${article.title}` : 'Edit article';
+  // The form treats an unknown id as a new article, so the title says so too.
+  return article ? `Edit: ${article.title}` : 'New article';
 };
 
 export const routes: Routes = [
