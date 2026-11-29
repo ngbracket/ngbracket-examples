@@ -170,11 +170,70 @@ const record = (name, ok, detail = '') => {
   }
 }
 
+// Route changes: each page has its own title, focus moves to the new page's
+// heading (unless the page placed it), the current nav link is marked, and the
+// menubar navigates.
+{
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const primary = (name) => page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name, exact: true });
+  const focused = () => page.evaluate(() => `${document.activeElement?.tagName.toLowerCase()} ${document.activeElement?.textContent?.trim()}`);
+  try {
+    await page.goto(BASE + '/browse', { waitUntil: 'networkidle', timeout: 20000 });
+    record('routes: Browse has its own title', (await page.title()) === 'Browse — Almanac', await page.title());
+
+    await primary('Manage').click();
+    await page.waitForTimeout(300);
+    const manageFocus = await focused();
+    const current = (await page.getByRole('navigation', { name: 'Primary' }).locator('[aria-current="page"]').allTextContents()).map((t) => t.trim());
+    record(
+      'routes: a nav link moves focus to the new heading, retitles the page and marks the link current',
+      manageFocus === 'h1 Manage articles' && (await page.title()) === 'Manage articles — Almanac' && current.join() === 'Manage',
+      `${manageFocus}; ${await page.title()}; current ${current.join()}`,
+    );
+
+    await primary('Browse').click();
+    await page.locator('a.edit').first().click();
+    await page.locator('input#title').waitFor();
+    const editTitle = await page.title();
+    const articleName = await page.locator('input#title').inputValue();
+    record('routes: an edit page is titled with its article', editTitle === `Edit: ${articleName} — Almanac`, editTitle);
+
+    // Save a new article, then go Back to the article edited before it: the
+    // form must load that article, not keep the new one.
+    await primary('New').click();
+    await page.locator('input#title').fill('Route check article');
+    await page.locator('ngbr-tree-select input').first().click();
+    await page.getByRole('treeitem').first().click();
+    await page.locator('.ngbr-rte__content').first().click();
+    await page.keyboard.type('Body text');
+    await page.getByRole('button', { name: 'Save article' }).click();
+    await page.waitForURL(/\/articles\/a\d+\/edit$/, { timeout: 5000 }).catch(() => {});
+    await page.goBack();
+    await page.waitForTimeout(400);
+    const backField = await page.locator('input#title').inputValue();
+    record('routes: Back after saving shows the earlier article', backField === articleName, `"${backField}"`);
+
+    await page.getByRole('menuitem', { name: 'File' }).click();
+    await page.getByRole('menu').getByRole('menuitem', { name: /^New article/ }).click();
+    await page.waitForTimeout(400);
+    record(
+      'routes: menubar File > New article opens the form and focuses its heading',
+      new URL(page.url()).pathname === '/articles/new' && (await focused()) === 'h1 New article',
+      new URL(page.url()).pathname,
+    );
+  } catch (e) {
+    record('routes: checks ran', false, String(e.message).split('\n')[0]);
+  } finally {
+    await ctx.close();
+  }
+}
+
 await browser.close();
 
 console.log(`\nChecked ${checked} page/theme combinations across ${ROUTES.length} routes.`);
 const checksFailed = checks.some((c) => !c.ok);
-console.log(`Article form checks: ${checks.filter((c) => c.ok).length}/${checks.length} passed.`);
+console.log(`Interaction checks: ${checks.filter((c) => c.ok).length}/${checks.length} passed.`);
 if (findings.length === 0) {
   console.log('✅ No WCAG A/AA violations in light or dark.');
 } else {
