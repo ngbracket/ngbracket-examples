@@ -1,16 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { filter, skip } from 'rxjs';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NgbrAppMenubar } from '@ngbracket/navigation';
 import type { NgbrTopMenu } from '@ngbracket/navigation';
 import { SkipLink, StickyHeight, ThemeToggle } from 'shared';
@@ -44,7 +33,7 @@ import { SkipLink, StickyHeight, ThemeToggle } from 'shared';
       <p class="notice" role="status">{{ n }}</p>
     }
 
-    <main #main id="main-content" tabindex="-1" class="main">
+    <main id="main-content" tabindex="-1" class="main">
       <router-outlet />
     </main>
   `,
@@ -130,39 +119,7 @@ import { SkipLink, StickyHeight, ThemeToggle } from 'shared';
 })
 export class KbShell {
   private readonly router = inject(Router);
-  private readonly injector = inject(Injector);
-  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
   protected readonly notice = signal('');
-
-  constructor() {
-    // After moving to another page, put focus on its heading, so a screen
-    // reader reads the new page's name and the next Tab starts in the page,
-    // not on the link or menu item that was used. Falls back to <main>. A page
-    // that already put focus inside <main> (the article form's "Saved"
-    // confirmation) keeps it.
-    this.router.events
-      .pipe(
-        filter((e) => e instanceof NavigationEnd),
-        skip(1),
-        takeUntilDestroyed(),
-      )
-      .subscribe(() =>
-        afterNextRender(
-          () => {
-            const main = this.main().nativeElement;
-            if (main.contains(document.activeElement) && document.activeElement !== main) return;
-            const heading = main.querySelector<HTMLElement>('h1');
-            if (heading) {
-              if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-              heading.focus();
-            } else {
-              main.focus();
-            }
-          },
-          { injector: this.injector },
-        ),
-      );
-  }
 
   protected readonly menus: readonly NgbrTopMenu[] = [
     {
