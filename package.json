@@ -69,6 +69,7 @@
     "@ngbracket/navigation": "1.2.1",
     "@ngbracket/overlays": "1.2.0",
     "@ngbracket/primitives": "1.2.0",
+    "@ngbracket/router-a11y": "^1.0.1",
     "@ngbracket/scheduler": "1.11.0",
     "@ngbracket/structure": "1.1.1",
     "rxjs": "~7.8.0",
