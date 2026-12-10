@@ -163,7 +163,7 @@ export class OrdersAfter {
   }
 
   private async edit(o: Order): Promise<void> {
-    const ref = this.dialog.open<OrderChanges>(EditOrderDialog, { data: o, ariaLabel: `Edit order #${o.id}` });
+    const ref = this.dialog.open<OrderChanges>(EditOrderDialog, { data: o });
     const changes = await ref.result;
     if (!changes) return;
     this.store.update(o.id, changes);

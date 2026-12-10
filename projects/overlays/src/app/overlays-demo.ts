@@ -375,13 +375,13 @@ export class OverlaysDemo {
   protected readonly showIntro = signal(true);
 
   protected async edit(): Promise<void> {
-    const ref = this.dialog.open<string>(EditProjectDialog, { ariaLabel: 'Edit project' });
+    const ref = this.dialog.open<string>(EditProjectDialog);
     const name = await ref.result;
     if (name) this.toast.success(`Saved “${name}”.`);
   }
 
   protected async filters(): Promise<void> {
-    const ref = this.drawer.open<boolean>(FiltersDrawer, { side: 'end', ariaLabel: 'Filters' });
+    const ref = this.drawer.open<boolean>(FiltersDrawer, { side: 'end' });
     if (await ref.result) this.toast.info('Filters applied.');
   }
 
