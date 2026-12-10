@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormField, email, form, required } from '@angular/forms/signals';
-import { DialogRef } from '@angular/cdk/dialog';
-import { NGBR_DIALOG_DATA, NgbrDialogActions, NgbrDialogClose, NgbrDialogTitle } from '@ngbracket/overlays';
+import { NGBR_DIALOG_DATA, NgbrDialogActions, NgbrDialogClose, NgbrDialogRef, NgbrDialogTitle } from '@ngbracket/overlays';
 import { NgbrErrorSummary, NgbrFormField, NgbrInput, NgbrSelect } from '@ngbracket/forms';
 import type { NgbrFieldError, NgbrSelectOption } from '@ngbracket/forms';
 
@@ -77,7 +76,7 @@ export type OrderChanges = Pick<Order, 'customer' | 'email' | 'status'>;
 })
 export class EditOrderDialog {
   protected readonly order = inject<Order>(NGBR_DIALOG_DATA);
-  private readonly ref = inject<DialogRef<OrderChanges>>(DialogRef);
+  private readonly ref = inject<NgbrDialogRef<OrderChanges>>(NgbrDialogRef);
 
   protected readonly statusOptions: NgbrSelectOption<OrderStatus>[] = STATUSES.map((s) => ({ value: s, label: s }));
   protected readonly status = signal<OrderStatus | null>(this.order.status);
