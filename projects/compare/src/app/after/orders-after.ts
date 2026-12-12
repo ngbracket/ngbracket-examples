@@ -59,7 +59,7 @@ import { EditOrderDialog, type OrderChanges } from './edit-order-dialog';
         <span class="pill" [attr.data-status]="row.status">{{ row.status }}</span>
       </ng-template>
       <ng-template ngbrCellDef="actions" [ngbrCellDefData]="rows()" let-row>
-        <ngbr-row-menu [ariaLabel]="'Actions for order ' + row.id" [actions]="actions().get(row.id) ?? []" />
+        <ngbr-row-menu [aria-label]="'Actions for order ' + row.id" [actions]="actions().get(row.id) ?? []" />
       </ng-template>
     </ngbr-data-table>
 
