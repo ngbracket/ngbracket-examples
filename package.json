@@ -80,7 +80,7 @@
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@axe-core/playwright": "^4.12.1",
-    "@ngbracket/a11y-devtools": "^0.21.0",
+    "@ngbracket/a11y-devtools": "^0.22.0",
     "jsdom": "^28.1.0",
     "ng-packagr": "^22.3.0",
     "playwright": "^1.61.1",
