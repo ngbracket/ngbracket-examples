@@ -77,7 +77,7 @@ import {
           (activated)="showChartTip()"
         />
         <ngbr-line-chart
-          ariaLabel="Revenue by month"
+          aria-label="Revenue by month"
           summary="Monthly recurring revenue in £k, split into new, expansion and churned, January to June."
           [series]="revenueSeries"
           [categories]="months"
@@ -88,7 +88,7 @@ import {
 
       <ngbr-card heading="Sign-ups by quarter" [headingLevel]="2">
         <ngbr-bar-chart
-          ariaLabel="Sign-ups by quarter"
+          aria-label="Sign-ups by quarter"
           summary="New sign-ups per quarter, stacked by self-serve and sales-led channels."
           [series]="signupBars"
           [categories]="quarters"
@@ -98,7 +98,7 @@ import {
 
       <ngbr-card heading="Customers by plan" [headingLevel]="2">
         <ngbr-donut-chart
-          ariaLabel="Customers by plan"
+          aria-label="Customers by plan"
           summary="1,204 customers split across the Starter, Pro, Team and Enterprise plans."
           [data]="planBreakdown"
         />

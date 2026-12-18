@@ -24,10 +24,10 @@ import { KbStore } from '../data/kb-store';
     <div class="head">
       <h1>Manage articles</h1>
       <div class="head__actions">
-        <ngbr-menu-button variant="primary" ariaLabel="New">
+        <ngbr-menu-button variant="primary" aria-label="New">
           New
           <ng-template ngbrMenu>
-            <ngbr-menu-panel ariaLabel="New">
+            <ngbr-menu-panel aria-label="New">
               <button ngbrMenuOption (select)="newArticle()">New article</button>
               <button ngbrMenuOption (select)="newCategory()">New category</button>
             </ngbr-menu-panel>
