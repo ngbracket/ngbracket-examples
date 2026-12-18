@@ -84,10 +84,10 @@ const PLANS: NgbrSelectOption[] = [
 
         <ngbr-switch [(checked)]="notify">Email me about product updates</ngbr-switch>
 
-        <ngbr-split-button ariaLabel="Save options">
+        <ngbr-split-button aria-label="Save options">
           <button ngbrButton type="submit" ngbrSplitButtonPrimary>Save changes</button>
           <ng-template ngbrMenu>
-            <ngbr-menu-panel ariaLabel="Save options">
+            <ngbr-menu-panel aria-label="Save options">
               <button ngbrMenuOption (select)="saveAndClose()">Save &amp; close</button>
               <button ngbrMenuOption (select)="saveAsDraft()">Save as draft</button>
               <ngbr-menu-divider />

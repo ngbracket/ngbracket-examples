@@ -28,10 +28,10 @@ import {
     NgbrMenuDivider,
   ],
   template: `
-    <ngbr-split-button ariaLabel="Publish options" (action)="publish.emit()">
+    <ngbr-split-button aria-label="Publish options" (action)="publish.emit()">
       <button ngbrButton ngbrSplitButtonPrimary>Publish</button>
       <ng-template ngbrMenu>
-        <ngbr-menu-panel ariaLabel="Publish options">
+        <ngbr-menu-panel aria-label="Publish options">
           <button ngbrMenuOption (select)="schedule.emit()">Schedule…</button>
           <button ngbrMenuOption (select)="saveDraft.emit()">Save draft</button>
           <ngbr-menu-divider />

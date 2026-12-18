@@ -138,10 +138,10 @@ const STEP_LABELS = ['Service', 'Date', 'Time', 'Details', 'Done'];
         @if (step() < 3) {
           <button type="button" class="btn btn--primary" [disabled]="!canContinue()" (click)="next()">Continue</button>
         } @else {
-          <ngbr-split-button ariaLabel="Confirm booking options" (action)="confirm()">
+          <ngbr-split-button aria-label="Confirm booking options" (action)="confirm()">
             <button ngbrButton ngbrSplitButtonPrimary>Confirm booking</button>
             <ng-template ngbrMenu>
-              <ngbr-menu-panel ariaLabel="Confirm booking options">
+              <ngbr-menu-panel aria-label="Confirm booking options">
                 <button ngbrMenuOption (select)="confirmAndNotify()">Confirm &amp; notify</button>
                 <ngbr-menu-divider />
                 <button ngbrMenuOption danger (select)="cancelBooking()">Cancel booking</button>

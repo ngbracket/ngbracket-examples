@@ -62,10 +62,10 @@ import { productById, REVIEWS } from '../data/shop-data';
 
             <div class="pd__buy">
               <ngbr-quantity-stepper [(value)]="qty" [minQty]="1" [maxQty]="9" />
-              <ngbr-split-button ariaLabel="Add to cart options" (action)="add()">
+              <ngbr-split-button aria-label="Add to cart options" (action)="add()">
                 <button ngbrButton ngbrSplitButtonPrimary>Add to cart</button>
                 <ng-template ngbrMenu>
-                  <ngbr-menu-panel ariaLabel="Add to cart options">
+                  <ngbr-menu-panel aria-label="Add to cart options">
                     <button ngbrMenuOption (select)="addAndCheckout()">Add &amp; checkout</button>
                     <button ngbrMenuOption (select)="saveForLater()">Save for later</button>
                   </ngbr-menu-panel>
