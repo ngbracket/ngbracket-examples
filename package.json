@@ -55,7 +55,7 @@
     "@angular/router": "^22.3.0",
     "@ngbracket/auth": "1.5.0",
     "@ngbracket/board": "1.0.2",
-    "@ngbracket/buttons": "1.7.0",
+    "@ngbracket/buttons": "1.7.1",
     "@ngbracket/charts": "1.8.1",
     "@ngbracket/command": "1.0.0",
     "@ngbracket/commerce": "1.8.0",
