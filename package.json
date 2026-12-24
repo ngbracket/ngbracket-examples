@@ -59,7 +59,7 @@
     "@ngbracket/charts": "1.8.1",
     "@ngbracket/command": "1.0.0",
     "@ngbracket/commerce": "1.8.0",
-    "@ngbracket/dashboard": "1.13.0",
+    "@ngbracket/dashboard": "1.14.0",
     "@ngbracket/data-table": "1.13.2",
     "@ngbracket/editor": "1.0.2",
     "@ngbracket/form-kit": "1.0.2",
